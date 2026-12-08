@@ -1,0 +1,32 @@
+.sequence-box code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;word-break:break-all;color:#d7f7ff}.amino-sequence{display:flex;flex-wrap:wrap;gap:5px}.aa-chip{padding:5px 7px;border-radius:7px;background:#10253a;border:1px solid #2d526d;font:11px ui-monospace,monospace}.codon-grid{display:flex;flex-wrap:wrap;gap:5px}.codon{padding:4px 6px;border-radius:6px;background:#102238;color:#9fdfff;font:11px monospace}.codon.start{border-color:#54f2a7;color:#54f2a7}.codon.stop{border-color:#ff5c7c;color:#ff8099}.strand-preview{display:grid;gap:7px;margin-top:9px;padding:9px;border:1px solid #1d344b;border-radius:10px;background:#06101a}.strand-preview>div{min-width:0}.strand-label{display:block;color:#7f9ab0;font-size:10px;margin-bottom:3px}.strand-preview code{display:block;overflow:auto;white-space:nowrap;color:#d9f6ff;font-size:11px;line-height:1.5}
+
+.strand-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+.strand-head .strand-label{margin-bottom:0}
+.mini-copy-btn{border:1px solid #29405d;background:#0b1727;color:#9fdfff;border-radius:6px;padding:2px 6px;font-size:11px;cursor:pointer;line-height:1.2}
+.mini-copy-btn:hover{border-color:#35e7ff;color:#fff}
+.tx-alignment{display:grid;gap:6px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;line-height:1.5;overflow-x:auto}
+.tx-row{display:flex;gap:8px;align-items:baseline;white-space:nowrap}
+.tx-tag{min-width:118px;color:#7f9ab0;font-size:10px;text-transform:uppercase}
+.tx-seq-template{color:#ffd45c}
+.tx-seq-coding{color:#54f2a7}
+.tx-seq-mrna{color:#35e7ff;font-weight:700}
+.tx-cap-tag{color:#ff8099;font-weight:700}
+.codon-trna-grid{display:flex;flex-wrap:wrap;gap:6px}
+.codon-card{display:flex;flex-direction:column;align-items:center;padding:5px 7px;border-radius:8px;background:#0b192b;border:1px solid #24415e;font-family:ui-monospace,monospace;font-size:11px;min-width:54px}
+.codon-card.start{border-color:#54f2a7;background:#0c2620}
+.codon-card.stop{border-color:#ff5c7c;background:#29111b}
+.codon-card .c-mrna{font-weight:800;color:#e6f8ff}
+.codon-card.start .c-mrna{color:#54f2a7}
+.codon-card.stop .c-mrna{color:#ff8099}
+.codon-card .c-trna{font-size:10px;color:#8aa8c4}
+.codon-card .c-aa{font-size:10px;color:#ffd45c;font-weight:700;margin-top:2px}
+.aa-chip{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:8px;background:#10253a;border:1px solid #2d526d;font:11px ui-monospace,monospace}
+.aa-chip small{color:#8eb4d4;font-size:10px}
+.aa-chip.prop-nonpolar{border-color:#4d9dff66}
+.aa-chip.prop-polar{border-color:#54f2a766}
+.aa-chip.prop-basic{border-color:#35e7ff88}
+.aa-chip.prop-acidic{border-color:#ff5c7c88}
+.frame-mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.frame-mini-item{padding:7px 8px;border-radius:8px;border:1px solid #1e3650;background:#050c16;font-size:11px;cursor:pointer}
+.frame-mini-item.active{border-color:#35e7ff;background:#0b2036}
+.frame-mini-item b{display:block;color:#35e7ff;margin-bottom:2px}
