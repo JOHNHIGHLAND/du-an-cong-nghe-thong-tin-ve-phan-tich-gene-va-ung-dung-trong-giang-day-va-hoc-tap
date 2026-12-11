@@ -124,7 +124,7 @@ RMA.Mutation = {
     if (r.stopCodon && !m.stopCodon) return { label: "Stop-loss — mất mã kết thúc", reference: r, mutant: m };
     if (!r.stopCodon && m.stopCodon) return { label: "Nonsense — xuất hiện mã kết thúc sớm", reference: r, mutant: m };
     if (refAA.join("-") === mutAA.join("-")) return { label: "Silent — đột biến im lặng (không đổi chuỗi aa)", reference: r, mutant: m };
-    if (comparison.frameshift) return { label: "Frameshift — lệch khung đọc làm biến đổi toàn bộ chuỗi aa phía sau", reference: r, mutant: m };
+    if (comparison.frameshift) return { label: "Dịch khung — lệch khung đọc làm biến đổi toàn bộ chuỗi aa phía sau", reference: r, mutant: m };
     return { label: "Missense — thay đổi thành phần amino acid", reference: r, mutant: m };
   }
 };

@@ -1,1 +1,36 @@
-.chat-panel{margin-top:12px;border:1px solid #203752;border-radius:12px;background:#060f1b;padding:12px;display:grid;gap:10px;max-height:420px;overflow:auto}.chat-empty{color:var(--muted);font-size:12px}.chat-title{display:flex;align-items:center;gap:8px;font-weight:750;font-size:12px;color:var(--cyan)}.chat-title .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}.chat-message{border:1px solid #1b3149;border-radius:10px;background:#081423;padding:10px;font-size:12px;line-height:1.55}.chat-message.highlight{border-color:#35e7ff44}.chat-author{font-weight:750;color:var(--cyan);margin-bottom:4px;font-size:11px}.chat-result{margin-top:7px;padding:8px;border-radius:8px;background:#050c15;border:1px solid #172b40;font-size:11px}.chat-code{font-family:ui-monospace,monospace;color:#d6f5ff;word-break:break-all}.codon-analysis{display:grid;gap:4px}.analysis-row{display:grid;grid-template-columns:28px 1fr 18px 1fr 48px;align-items:center;gap:6px;padding:4px 6px;border-radius:6px;background:#091727}.analysis-row.changed-row{background:#261622;border:1px solid #ff5c7c44}.changed-mark{font-size:10px;text-align:right;color:var(--muted)}.changed-row .changed-mark{color:var(--red)}.continuous-mutation{margin-top:8px;padding:8px;border-radius:8px;background:#071320;border:1px solid #1e3b56;font-size:11px;display:grid;gap:4px}.continuous-title{font-weight:700;color:var(--green)}.seq-label{display:inline-block;min-width:86px;color:var(--muted)}.mutation-continuity{margin-top:4px;font-size:11px}
+.chat-panel{margin-top:12px;border:1px solid #203752;border-radius:12px;background:#060f1b;padding:10px;display:grid;gap:10px;max-height:520px;overflow-y:auto;overflow-x:hidden}
+.chat-empty{color:var(--muted);font-size:12px}
+.chat-title{display:flex;align-items:center;gap:8px;font-weight:750;font-size:12px;color:var(--cyan)}
+.chat-title .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0}
+.chat-message{border:1px solid #1b3149;border-radius:10px;background:#081423;padding:9px;font-size:12px;line-height:1.55;min-width:0}
+.chat-message.highlight{border-color:#35e7ff44}
+.chat-author{font-weight:750;color:var(--cyan);margin-bottom:4px;font-size:12px}
+.chat-text{color:#d7e7f7;font-size:11.5px;line-height:1.5}
+.chat-result{margin-top:7px;padding:7px;border-radius:8px;background:#050c15;border:1px solid #172b40;font-size:11px;min-width:0;overflow-x:auto}
+.chat-code{font-family:ui-monospace,monospace;color:#d6f5ff;word-break:break-all}
+.codon-analysis{display:grid;gap:5px;width:100%}
+.analysis-header{display:grid;grid-template-columns:24px minmax(0,1fr) 16px minmax(0,1fr) 52px;align-items:center;gap:4px;padding:5px 6px;border-radius:6px;background:#0d2137;border:1px solid #234364;font-size:10px;font-weight:750;color:var(--cyan);text-transform:uppercase;letter-spacing:.3px}
+.analysis-header span:last-child{text-align:center}
+.analysis-row{display:grid;grid-template-columns:24px minmax(0,1fr) 16px minmax(0,1fr) 52px;align-items:center;gap:4px;padding:5px 6px;border-radius:6px;background:#091727;min-width:0}
+.analysis-row > span:first-child{color:var(--muted);font-size:11px;font-weight:600}
+.analysis-row > span:nth-child(3){text-align:center;color:var(--muted)}
+.dna-cell{display:flex;flex-direction:column;min-width:0;gap:1px}
+.dna-cell .compact-seq{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:750;font-size:12px;color:#eaf4ff;letter-spacing:.5px}
+.dna-cell .codon-sub{font-family:ui-monospace,monospace;font-size:9.5px;color:#7fa3c4}
+.analysis-row.changed-row{background:#261622;border:1px solid #ff5c7c55}
+.analysis-row.changed-row .dna-cell .compact-seq{color:#ffd2dc}
+.changed-mark{font-size:10px;font-weight:800;text-align:center;color:var(--green);background:#0c2620;border:1px solid #54f2a744;border-radius:5px;padding:2px 4px;white-space:nowrap}
+.changed-row .changed-mark{color:#ff8099;background:#33131f;border-color:#ff5c7c66}
+.continuous-mutation{margin-top:8px;padding:8px;border-radius:8px;background:#071320;border:1px solid #1e3b56;font-size:11px;display:grid;gap:4px}
+.continuous-title{font-weight:700;color:var(--green)}
+.seq-label{display:inline-block;min-width:86px;color:var(--muted)}
+.mutation-continuity{margin-top:4px;font-size:11px}
+@media(max-width:480px){
+  .chat-panel{padding:7px;max-height:none}
+  .chat-message{padding:8px 7px}
+  .chat-result{padding:5px}
+  .analysis-header,.analysis-row{grid-template-columns:20px minmax(0,1fr) 12px minmax(0,1fr) 44px;gap:3px;padding:4px 4px}
+  .dna-cell .compact-seq{font-size:11px}
+  .dna-cell .codon-sub{font-size:9px}
+  .changed-mark{font-size:9px;padding:2px 2px}
+}

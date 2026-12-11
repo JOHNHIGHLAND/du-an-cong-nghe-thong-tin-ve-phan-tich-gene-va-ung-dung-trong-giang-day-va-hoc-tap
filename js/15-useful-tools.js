@@ -82,7 +82,7 @@ RMA.UsefulTools = {
       "ĐỘT BIẾN:",
       `Loại: ${comp.type}`,
       `Số vị trí: ${comp.positions.length}`,
-      `Frameshift: ${comp.frameshift===null ? "Chưa kết luận (biến đổi phức tạp)" : comp.frameshift ? "Có" : "Không"}`,
+      `Dịch khung: ${comp.frameshift===null ? "Chưa kết luận (biến đổi phức tạp)" : comp.frameshift ? "Có" : "Không"}`,
       `Ảnh hưởng protein: ${effect.label}`,
       "",
       "Lưu ý: Đây là phần mềm hỗ trợ học tập và giảng dạy Sinh học phân tử."

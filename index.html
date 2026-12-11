@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>RMA Gene Lab — Phòng thí nghiệm Di truyền học 3D</title>
   <link rel="icon" href="assets/rma-club-logo.png">
   <link rel="stylesheet" href="css/01-theme.css">
@@ -23,6 +23,59 @@
   <link rel="stylesheet" href="css/16-chat-mrna.css">
   <link rel="stylesheet" href="css/17-useful-tools.css">
   <link rel="stylesheet" href="css/19-project-deep-sequence.css">
+  <style>
+    /* Tối ưu hiển thị full màn hình trên điện thoại & chống tràn bảng đối chiếu codon */
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    @media (max-width: 768px) {
+      .app-shell, .workspace, .lab-grid, .left-column, .center-column, .right-column, .panel {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+      .app-shell {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+      }
+      .panel {
+        padding: 12px 10px !important;
+      }
+      .chat-panel, .result-card, .sequence-box, .codon-analysis {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+      }
+      .analysis-row {
+        display: grid !important;
+        grid-template-columns: 22px minmax(0, 1fr) 18px minmax(0, 1fr) 44px !important;
+        align-items: center !important;
+        gap: 4px !important;
+        padding: 7px 8px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        font-size: 13px !important;
+      }
+      .analysis-row .compact-seq {
+        min-width: 0 !important;
+        text-align: center !important;
+        font-size: 13px !important;
+        letter-spacing: 0.5px !important;
+      }
+      .analysis-row .changed-mark {
+        text-align: right !important;
+        white-space: nowrap !important;
+        font-size: 12px !important;
+      }
+    }
+  </style>
 </head>
 <body>
   <canvas id="bgParticleCanvas" aria-hidden="true"></canvas>
@@ -45,7 +98,7 @@
     <main class="workspace">
       <section class="hero panel reveal-on-scroll">
         <div class="hero-copy">
-          <span class="eyebrow">PHẦN MỀM GIÁO DỤC &amp; GIẢNG DẠY SINH HỌC PHÂN TỬ</span>
+          <span class="eyebrow">CÔNG NGHỆ THÔNG TIN &amp; GIẢNG DẠY SINH HỌC PHÂN TỬ</span>
           <h1>Phòng thí nghiệm Di truyền học 3D</h1>
           <p>Mô phỏng DNA trực quan, phiên mã, dịch mã, phân tích đột biến và giải mã trình tự thông minh.</p>
         </div>
@@ -365,7 +418,7 @@
 
     <footer class="footer">
       <span>RMA GENE LAB · EDUCATION EDITION</span>
-      <span>Phần mềm hỗ trợ học tập và giảng dạy Sinh học phân tử</span>
+      <span>Công nghệ thông tin về việc phân tích, hỗ trợ học tập và giảng dạy Sinh học phân tử</span>
     </footer>
   </div>
 

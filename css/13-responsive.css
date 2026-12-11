@@ -1,1 +1,28 @@
-@media(max-width:640px){.topbar{padding:0 14px;height:66px}.header-badges{display:none}.workspace{padding:12px}.panel{padding:14px}.canvas-wrap{height:380px;min-height:360px}.dna-controls{flex-wrap:wrap;gap:10px}}
+@media(max-width:640px){
+  .topbar{padding:0 10px;height:62px}
+  .brand{gap:8px;min-width:0}
+  .brand img{width:38px;height:38px;border-radius:10px}
+  .brand-title{font-size:14px;letter-spacing:1.2px}
+  .brand-subtitle{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:175px}
+  .header-badges{display:none}
+  .lang-toggle-btn{padding:5px 10px;font-size:11px}
+  .workspace{padding:8px;width:100%;max-width:100%}
+  .hero{padding:14px 12px;gap:12px;margin-bottom:12px}
+  .hero h1{font-size:22px;line-height:1.25}
+  .hero-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hero-actions .btn{width:100%;text-align:center;padding:9px 8px;font-size:12px}
+  .lab-grid{gap:12px}
+  .left-column,.center-column,.right-column{gap:12px}
+  .panel{padding:12px 10px;border-radius:14px}
+  .panel-title{font-size:14px;margin-bottom:10px}
+  .canvas-wrap{height:360px;min-height:340px;border-radius:12px}
+  .dna-controls{flex-wrap:wrap;gap:8px;font-size:11px}
+  .suite-heading{flex-direction:column;gap:8px}
+  .base-row{grid-template-columns:18px 1fr 88px;gap:6px;font-size:11px}
+  .footer{padding:14px 10px;margin-top:14px}
+}
+@media(max-width:390px){
+  .brand-subtitle{max-width:140px}
+  .workspace{padding:6px}
+  .panel{padding:10px 8px}
+}

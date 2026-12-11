@@ -13,6 +13,6 @@ RMA.Professor = {
   },
   mutation(comp,effect){
     if(comp.type==="none") return `<div class="concept">Kết luận</div><p>Hai chuỗi giống nhau ở tất cả vị trí đã nhập.</p>`;
-    return `<div class="concept">Phân tích đột biến</div><p>Đột biến thay thế làm đổi một cặp nucleotide; đột biến thêm (insertion) hoặc mất (deletion) một hay nhiều cặp nucleotide có thể gây lệch khung đọc (frameshift) nếu số nucleotide thêm/mất không chia hết cho 3.</p><div class="formula">${effect.label}</div>`;
+    return `<div class="concept">Phân tích đột biến</div><p>Đột biến thay thế làm đổi một cặp nucleotide; đột biến thêm hoặc mất một hay nhiều cặp nucleotide có thể gây dịch khung đọc nếu số nucleotide thêm/mất không chia hết cho 3.</p><div class="formula">${effect.label}</div>`;
   }
 };

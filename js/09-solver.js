@@ -26,7 +26,7 @@ RMA.Solver = {
     const steps=[
       `Bước 1 — Xác định loại đột biến: ${typeLabel}.`,
       `Bước 2 — Vị trí đầu tiên: nucleotide ${first.position}, trong codon ${first.codonIndex}, vị trí nucleotide ${first.nucleotideInCodon}.`,
-      comp.type==="substitution" ? `Bước 3 — ${comp.positions.length} vị trí thay thế được phát hiện.` : `Bước 3 — Độ dài thêm/mất = ${comp.indelLength}; ${comp.frameshift?"không chia hết cho 3 → lệch khung đọc (frameshift).":"chia hết cho 3 → không làm lệch khung đọc."}`,
+      comp.type==="substitution" ? `Bước 3 — ${comp.positions.length} vị trí thay thế được phát hiện.` : `Bước 3 — Độ dài thêm/mất = ${comp.indelLength}; ${comp.frameshift?"không chia hết cho 3 → dịch khung đọc.":"chia hết cho 3 → không làm dịch khung đọc."}`,
       `Bước 4 — Tác động protein: ${effect.label}.`
     ];
     return steps;

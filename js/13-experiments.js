@@ -127,7 +127,7 @@ RMA.Experiments = {
       return `Vị trí ${x.position}: ${x.reference} → ${x.mutant} · codon ${x.codonIndex} · nucleotide ${x.nucleotideInCodon}`;
     }).join("<br>");
     const typeDisplay = comp.type === "insertion" ? "INSERTION (THÊM NUCLEOTIDE)" : comp.type === "deletion" ? "DELETION (MẤT NUCLEOTIDE)" : comp.type === "substitution" ? "SUBSTITUTION (THAY THẾ NUCLEOTIDE)" : comp.type.toUpperCase();
-    RMA.utils.$("mutationOutput").innerHTML = `<strong>${typeDisplay}</strong><br>${p || comp.description}<br><br><b>Frameshift:</b> ${comp.frameshift ? "Có" : "Không"}<br><b>Protein:</b> ${effect.label}`;
+    RMA.utils.$("mutationOutput").innerHTML = `<strong>${typeDisplay}</strong><br>${p || comp.description}<br><br><b>Dịch khung:</b> ${comp.frameshift ? "Có" : "Không"}<br><b>Protein:</b> ${effect.label}`;
     this.renderChat(comp, effect, dir, strandType);
     RMA.UI.professor(RMA.Professor.mutation(comp, effect));
     RMA.UI.solver(RMA.Solver.mutation(comp, effect));
@@ -146,20 +146,19 @@ RMA.Experiments = {
     const refTranslation = RMA.Translation.translate(refMrna, frame);
     const mutTranslation = RMA.Translation.translate(mutMrna, frame);
 
-    const refCodons = RMA.utils.chunk(refMrna, 3).filter(x => x.length === 3);
-    const mutCodons = RMA.utils.chunk(mutMrna, 3).filter(x => x.length === 3);
-    const codonRows = [];
-    const maxCodons = Math.max(refCodons.length, mutCodons.length);
-    for (let i = 0; i < maxCodons; i++) {
-      const a = refCodons[i] || "", b = mutCodons[i] || "";
+    const refTriplets = RMA.utils.chunk(ref, 3).filter(x => x.length === 3);
+    const mutTriplets = RMA.utils.chunk(mut, 3).filter(x => x.length === 3);
+    const tripletRows = [];
+    const maxTriplets = Math.max(refTriplets.length, mutTriplets.length);
+    for (let i = 0; i < maxTriplets; i++) {
+      const a = refTriplets[i] || "", b = mutTriplets[i] || "";
       const changed = a !== b;
       if (!a || !b) {
-        const shown = a || b;
         const note = !a ? "THÊM" : "MẤT";
-        codonRows.push(`<div class="analysis-row ${changed ? 'changed-row' : ''} indel-row"><span>${i + 1}</span><code class="compact-seq">${shown}</code><span></span><code class="compact-seq">${shown}</code><b class="changed-mark indel-mark">${note}</b></div>`);
+        tripletRows.push(`<div class="analysis-row ${changed ? 'changed-row' : ''} indel-row"><span>${i + 1}</span><code class="compact-seq">${a || "—"}</code><span>→</span><code class="compact-seq">${b || "—"}</code><b class="changed-mark indel-mark">${note}</b></div>`);
       } else {
         const note = changed ? "ĐỔI" : "GIỮ";
-        codonRows.push(`<div class="analysis-row ${changed ? 'changed-row' : ''}"><span>${i + 1}</span><code class="compact-seq">${a}</code><span>→</span><code class="compact-seq">${b}</code><b class="changed-mark">${note}</b></div>`);
+        tripletRows.push(`<div class="analysis-row ${changed ? 'changed-row' : ''}"><span>${i + 1}</span><code class="compact-seq">${a}</code><span>→</span><code class="compact-seq">${b}</code><b class="changed-mark">${note}</b></div>`);
       }
     }
     const continuousMutationBlock = (comp.type === "insertion" || comp.type === "deletion")
@@ -169,7 +168,7 @@ RMA.Experiments = {
     const refAA = refTranslation.aminoAcids.map(x => x[0]).join(" – ") || "—";
     const mutAA = mutTranslation.aminoAcids.map(x => x[0]).join(" – ") || "—";
     const positionText = first
-      ? `Vị trí nucleotide ${first.position}, codon số ${first.codonIndex}, nucleotide thứ ${first.nucleotideInCodon} trong codon.`
+      ? `Vị trí nucleotide ${first.position}, bộ ba DNA số ${first.codonIndex}, nucleotide thứ ${first.nucleotideInCodon} trong bộ ba.`
       : "Không có vị trí khác biệt.";
 
     let mutationType = "Không có đột biến";
@@ -179,12 +178,12 @@ RMA.Experiments = {
     if (comp.type === "complex") mutationType = "Nhiều thay đổi phức tạp";
 
     const frameshiftText = comp.type === "substitution"
-      ? "Không phải frameshift vì đây là đột biến thay thế."
+      ? "Không gây dịch khung đọc vì đây là đột biến thay thế."
       : comp.type === "complex"
-      ? "Có nhiều vùng thay đổi; không nên kết luận frameshift chỉ từ chênh lệch tổng chiều dài."
+      ? "Có nhiều vùng thay đổi; không nên kết luận dịch khung đọc chỉ từ chênh lệch tổng chiều dài."
       : (comp.frameshift
-        ? `Có frameshift: độ dài thêm/mất = ${comp.indelLength}, không chia hết cho 3 nên khung đọc từ vị trí đó bị lệch.`
-        : `Không frameshift: độ dài thêm/mất = ${comp.indelLength}, chia hết cho 3 nên khung đọc được giữ.`);
+        ? `Có dịch khung: độ dài thêm/mất = ${comp.indelLength}, không chia hết cho 3 nên khung đọc từ vị trí đó bị lệch.`
+        : `Không dịch khung: độ dài thêm/mất = ${comp.indelLength}, chia hết cho 3 nên khung đọc được giữ.`);
 
     const startStopText = (r) => {
       if (!r.started) return "Không tìm thấy AUG trong khung đọc +1 (5'→3').";
@@ -205,10 +204,10 @@ RMA.Experiments = {
         </div>
       </div>
       <div class="chat-message">
-        <div class="chat-author">Kiểm tra 2 · Đối chiếu từng codon (5' → 3')</div>
-        <div class="chat-text">Mỗi codon gồm 3 nucleotide đọc theo chiều 5'→3'.</div>
+        <div class="chat-author">Kiểm tra 2 · Đối chiếu từng bộ ba DNA (${startEnd[0]} → ${startEnd[1]})</div>
+        <div class="chat-text">Mỗi bộ ba gồm 3 nucleotide DNA đọc theo chiều ${startEnd[0]}→${startEnd[1]}.</div>
         ${continuousMutationBlock}
-        <div class="chat-result codon-analysis">${codonRows.join("")}</div>
+        <div class="chat-result codon-analysis">${tripletRows.join("")}</div>
       </div>
       <div class="chat-message">
         <div class="chat-author">Kiểm tra 3 · Vị trí và loại đột biến</div>
